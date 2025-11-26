@@ -1,0 +1,118 @@
+html {
+ --gap: 0.5rem;
+ color-scheme: dark light;
+}
+
+h1,
+h2 {
+ font-family: sans-serif;
+}
+
+main {
+ max-width: 100ch;
+ margin-inline: auto;
+}
+
+footer {
+ text-align: center;
+}
+
+@media screen and (max-width: 599px) {
+
+ #hamburguesa {
+  anchor-name: --hamburguesa;
+ }
+
+ #navegacionDelSitio {
+  position: absolute;
+  position-anchor: --hamburguesa;
+  top: 3.5rem;
+  top: anchor(bottom);
+  left: 0.5rem;
+  left: anchor(left);
+  margin: unset;
+  transform:
+   translateY(-50%) scaleY(0);
+  transition-property:
+   overlay, display, transform;
+  transition-behavior:
+   allow-discrete;
+  transition-duration: 1s;
+ }
+
+ #navegacionDelSitio:popover-open {
+  transform: translateY(0);
+ }
+
+ #navegacionAncha {
+  display: none;
+ }
+
+}
+
+@media screen and (min-width: 600px) {
+
+ #navegacionDelSitio {
+  display: none;
+ }
+
+ #hamburguesa {
+  display: none;
+ }
+
+ #navegacionAncha {
+  text-align: center;
+ }
+
+ #navegacionAncha ul {
+  display: inline-flex;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  gap: var(--gap);
+  justify-content: center;
+ }
+
+}
+
+@starting-style {
+
+ @media screen and (max-width: 599px) {
+
+  #navegacionDelSitio:popover-open {
+   transform:
+    translateY(-50%) scaleY(0);
+  }
+
+ }
+
+}
+
+@view-transition {
+ navigation: auto;
+}
+
+@keyframes aparece {
+ from {
+  opacity: 0;
+ }
+}
+
+@keyframes desvanece {
+ to {
+  opacity: 0;
+ }
+}
+
+::view-transition-group(root) {
+ animation-duration: 1s;
+}
+
+::view-transition-old(root) {
+ animation-name: desvanece;
+}
+
+::view-transition-new(root) {
+ animation-delay: 1s;
+ animation-name: aparece;
+}
